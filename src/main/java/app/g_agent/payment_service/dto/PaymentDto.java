@@ -3,6 +3,7 @@ package app.g_agent.payment_service.dto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -26,14 +27,13 @@ public class PaymentDto {
     @JsonProperty("payment_mode")
     private String paymentMode;
 
-    @NotEmpty(message = "Amount is mandatory")
     @NotNull(message = "Amount is mandatory")
     @JsonProperty("amount")
     private BigDecimal amount;
 
-    @NotEmpty(message = "Payment date is mandatory")
     @NotNull(message = "Payment date is mandatory")
     @JsonProperty("payment_date")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDateTime paymentDate;
 
     @NotEmpty(message = "SMS sent status is mandatory")
