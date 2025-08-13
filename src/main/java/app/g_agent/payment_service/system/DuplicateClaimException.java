@@ -1,4 +1,4 @@
-package app.g_agent.claim_service.system;
+package app.g_agent.payment_service.system;
 
 public class DuplicateClaimException extends RuntimeException {
     public DuplicateClaimException(String message) {
