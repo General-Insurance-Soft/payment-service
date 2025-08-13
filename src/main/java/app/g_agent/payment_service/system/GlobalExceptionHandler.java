@@ -30,8 +30,8 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
 	}
 
-	@ExceptionHandler(DuplicateClaimException.class)
-	public ResponseEntity<String> handleDuplicateClaimException(DuplicateClaimException ex) {
+	@ExceptionHandler(DuplicatePaymentException.class)
+	public ResponseEntity<String> handleDuplicateClaimException(DuplicatePaymentException ex) {
 		Map<String, String> error = new HashMap<>();
 		error.put("name", "Error");
 		error.put("message", ex.getMessage());
