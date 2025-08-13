@@ -69,7 +69,7 @@ public class PaymentService {
             paymentDto.setReferenceNumber(payment.getReferenceNumber());
             paymentDto.setPaymentDate(payment.getPaymentDate());
             paymentDto.setAmount(payment.getAmount());
-            paymentDto.setSmsSent(payment.isSmsSent());
+            paymentDto.setSmsSent(payment.getSmsSent());
 
             return paymentDto;
         } else {
@@ -91,7 +91,7 @@ public class PaymentService {
         payment.setPaymentMode(paymentDto.getPaymentMode());
         payment.setAmount(paymentDto.getAmount());
         payment.setPaymentDate(paymentDto.getPaymentDate());
-        payment.setSmsSent(paymentDto.isSmsSent());
+        payment.setSmsSent(paymentDto.getSmsSent());
         payment.setCreatedAt(paymentDto.getCreatedAt());
         payment.setUpdatedAt(paymentDto.getUpdatedAt());
         payment.setUpdatedBy(userId);
@@ -128,7 +128,7 @@ public class PaymentService {
         payment.setPaymentMode(paymentDto.getPaymentMode());
         payment.setAmount(paymentDto.getAmount());
         payment.setPaymentDate(paymentDto.getPaymentDate());
-        payment.setSmsSent(paymentDto.isSmsSent());
+        payment.setSmsSent(paymentDto.getSmsSent());
         payment.setUpdatedBy(userId);
 
         try {
@@ -174,7 +174,7 @@ public class PaymentService {
             paymentDto.setPaymentMode(payment.getPaymentMode());
             paymentDto.setAmount(payment.getAmount());
             paymentDto.setPaymentDate(payment.getPaymentDate());
-            paymentDto.setSmsSent(payment.isSmsSent());
+            paymentDto.setSmsSent(payment.getSmsSent());
             paymentDto.setCreatedAt(payment.getCreatedAt());
             paymentDto.setUpdatedAt(payment.getUpdatedAt());
 
@@ -222,7 +222,7 @@ public class PaymentService {
                         paymentDto.setPaymentMode(payment.getPaymentMode());
                         paymentDto.setAmount(payment.getAmount());
                         paymentDto.setPaymentDate(payment.getPaymentDate());
-                        paymentDto.setSmsSent(payment.isSmsSent());
+                        paymentDto.setSmsSent(payment.getSmsSent());
                         paymentDto.setCreatedAt(payment.getCreatedAt());
                         paymentDto.setUpdatedAt(payment.getUpdatedAt());
 
@@ -256,7 +256,7 @@ public class PaymentService {
                             paymentDto.setPaymentMode(payment.getPaymentMode());
                             paymentDto.setAmount(payment.getAmount());
                             paymentDto.setPaymentDate(payment.getPaymentDate());
-                            paymentDto.setSmsSent(payment.isSmsSent());
+                            paymentDto.setSmsSent(payment.getSmsSent());
                             paymentDto.setCreatedAt(payment.getCreatedAt());
                             paymentDto.setUpdatedAt(payment.getUpdatedAt());
 

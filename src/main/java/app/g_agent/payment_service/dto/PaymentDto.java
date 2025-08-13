@@ -106,7 +106,7 @@ public class PaymentDto {
         this.paymentDate = paymentDate;
     }
 
-    public String isSmsSent() {
+    public String getSmsSent() {
         return smsSent;
     }
 
