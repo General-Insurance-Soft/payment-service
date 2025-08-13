@@ -42,7 +42,7 @@ public class Payment {
     private LocalDateTime paymentDate;
 
     @Column(name = "sms_sent", nullable = false)
-    private boolean smsSent;
+    private String smsSent;
 
     @CreatedDate
     @Column(updatable = false, name = "created_at", nullable = false)
@@ -97,11 +97,11 @@ public class Payment {
         this.paymentDate = paymentDate;
     }
 
-    public boolean isSmsSent() {
+    public String isSmsSent() {
         return smsSent;
     }
 
-    public void setSmsSent(boolean smsSent) {
+    public void setSmsSent(String smsSent) {
         this.smsSent = smsSent;
     }
 

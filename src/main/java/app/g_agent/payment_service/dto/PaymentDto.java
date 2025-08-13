@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 
 public class PaymentDto {
     private Long id;
@@ -14,19 +16,30 @@ public class PaymentDto {
     @JsonProperty("contact_id")
     private Long contactId;
 
+    @NotEmpty(message = "Reference number is mandatory")
+    @NotNull(message = "Reference number is mandatory")
     @JsonProperty("reference_number")
     private String referenceNumber;
 
+    @NotEmpty(message = "Payment mode is mandatory")
+    @NotNull(message = "Payment mode is mandatory")
     @JsonProperty("payment_mode")
     private String paymentMode;
 
+    @NotEmpty(message = "Amount is mandatory")
+    @NotNull(message = "Amount is mandatory")
+    @JsonProperty("amount")
     private BigDecimal amount;
-    
+
+    @NotEmpty(message = "Payment date is mandatory")
+    @NotNull(message = "Payment date is mandatory")
     @JsonProperty("payment_date")
     private LocalDateTime paymentDate;
 
+    @NotEmpty(message = "SMS sent status is mandatory")
+    @NotNull(message = "SMS sent status is mandatory")
     @JsonProperty("sms_sent")
-    private boolean smsSent;
+    private String smsSent;
 
     @JsonProperty("created_at")
     private LocalDateTime createdAt;
@@ -93,11 +106,11 @@ public class PaymentDto {
         this.paymentDate = paymentDate;
     }
 
-    public boolean isSmsSent() {
+    public String isSmsSent() {
         return smsSent;
     }
 
-    public void setSmsSent(boolean smsSent) {
+    public void setSmsSent(String smsSent) {
         this.smsSent = smsSent;
     }
 
