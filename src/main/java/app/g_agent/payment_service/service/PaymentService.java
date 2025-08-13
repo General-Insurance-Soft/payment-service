@@ -158,7 +158,7 @@ public class PaymentService {
     public Map<String, Object> getPayments(HttpServletRequest request, MultiValueMap<String, String> headers, int page,
             int size) throws Exception {
         Long orgId = Long.parseLong(jwtService.getTokenValue(jwtService.getJWT(request), "organization-id").toString());
-        Pageable pageable = PageRequest.of(page, size, Sort.by("created_at").descending());
+        Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
 
         Page<Payment> paymentPage = paymentRepository.findByCompanyId(orgId, pageable);
         Set<Long> contacts = new HashSet<Long>();

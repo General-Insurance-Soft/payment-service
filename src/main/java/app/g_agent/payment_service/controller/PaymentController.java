@@ -39,6 +39,7 @@ public class PaymentController {
         try {
             return ResponseEntity.ok(paymentService.getPayments(request, headers, page, size));
         } catch (Exception ex) {
+            logger.error("Error getting payments ", ex);
             message.setMessage(ex.getMessage());
             return ResponseEntity.status(403).body(message);
         }
