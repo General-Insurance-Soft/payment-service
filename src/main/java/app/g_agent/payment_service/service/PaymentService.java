@@ -98,7 +98,7 @@ public class PaymentService {
 
         try {
             paymentRepository.save(payment);
-            paymentRepository.flush();
+            // paymentRepository.flush();
         } catch (DataIntegrityViolationException ex) {
             if (ex.getCause() instanceof org.hibernate.exception.ConstraintViolationException) {
                 logger.info("Payment error ==========> id: " + ex.getMessage());
