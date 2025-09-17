@@ -16,6 +16,7 @@ public class PaymentDto {
     private Long companyId;
 
     @JsonProperty("contact_id")
+    @NotNull(message = "Contact id is mandatory")
     private Long contactId;
 
     @NotEmpty(message = "Reference number is mandatory")
