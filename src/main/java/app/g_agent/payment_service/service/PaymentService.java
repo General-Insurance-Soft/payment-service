@@ -172,6 +172,9 @@ public class PaymentService {
             paymentDto.setId(payment.getId());
             paymentDto.setReferenceNumber(payment.getReferenceNumber());
             paymentDto.setPaymentMode(payment.getPaymentMode());
+            paymentDto.setCompanyId(payment.getCompanyId());
+            paymentDto.setContactId(payment.getContactId());
+            paymentDto.setUpdatedBy(payment.getUpdatedBy());
             paymentDto.setAmount(payment.getAmount());
             paymentDto.setPaymentDate(payment.getPaymentDate());
             paymentDto.setSmsSent(payment.getSmsSent());
