@@ -14,6 +14,9 @@ public class ContactDto {
 	@JsonProperty("last_name")
 	private String lastName;
 
+	@JsonProperty("id_number")
+	private String idNumber;
+
 	private String email;
 
 	private String phone;
@@ -66,6 +69,14 @@ public class ContactDto {
 
 	public void setAddress(AddressDto address) {
 		this.address = address;
+	}
+
+	public String getIdNumber() {
+		return idNumber;
+	}
+
+	public void setIdNumber(String idNumber) {
+		this.idNumber = idNumber;
 	}
 
 	public Long getId() {
