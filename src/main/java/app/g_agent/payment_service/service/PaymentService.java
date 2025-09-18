@@ -124,7 +124,6 @@ public class PaymentService {
 
         Payment payment = paymentOpt.get();
 
-        payment.setReferenceNumber(paymentDto.getReferenceNumber());
         payment.setPaymentMode(paymentDto.getPaymentMode());
         payment.setAmount(paymentDto.getAmount());
         payment.setPaymentDate(paymentDto.getPaymentDate());
@@ -133,12 +132,11 @@ public class PaymentService {
 
         try {
             paymentRepository.save(payment);
-        } catch (DataIntegrityViolationException ex) {
+        } catch (Exception ex) {
             if (ex.getCause() instanceof org.hibernate.exception.ConstraintViolationException) {
                 logger.info("Payment error ==========> id: " + ex.getMessage());
-                throw new Exception("This payment already exists.");
+                throw new Exception(ex.getMessage());
             }
-            throw ex; // Rethrow if not related to constraint violation
         }
     }
 
