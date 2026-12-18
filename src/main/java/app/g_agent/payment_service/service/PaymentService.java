@@ -63,6 +63,7 @@ public class PaymentService {
             paymentDto.setId(payment.getId());
             paymentDto.setCompanyId(payment.getCompanyId());
             paymentDto.setContactId(payment.getContactId());
+            paymentDto.setPolicyId(payment.getPolicyId());
             paymentDto.setUpdatedBy(payment.getUpdatedBy());
             paymentDto.setCreatedAt(payment.getCreatedAt());
             paymentDto.setUpdatedAt(payment.getUpdatedAt());
@@ -87,6 +88,7 @@ public class PaymentService {
         Payment payment = new Payment();
         payment.setCompanyId(orgId);
         payment.setContactId(paymentDto.getContactId());
+        payment.setPolicyId(paymentDto.getPolicyId());
         payment.setReferenceNumber(paymentDto.getReferenceNumber());
         payment.setPaymentMode(paymentDto.getPaymentMode());
         payment.setAmount(paymentDto.getAmount());
@@ -125,6 +127,7 @@ public class PaymentService {
         Payment payment = paymentOpt.get();
 
         payment.setPaymentMode(paymentDto.getPaymentMode());
+        payment.setPolicyId(paymentDto.getPolicyId());
         payment.setAmount(paymentDto.getAmount());
         payment.setPaymentDate(paymentDto.getPaymentDate());
         payment.setSmsSent(paymentDto.getSmsSent());
@@ -172,6 +175,7 @@ public class PaymentService {
             paymentDto.setPaymentMode(payment.getPaymentMode());
             paymentDto.setCompanyId(payment.getCompanyId());
             paymentDto.setContactId(payment.getContactId());
+            paymentDto.setPolicyId(payment.getPolicyId());
             paymentDto.setUpdatedBy(payment.getUpdatedBy());
             paymentDto.setAmount(payment.getAmount());
             paymentDto.setPaymentDate(payment.getPaymentDate());
@@ -219,6 +223,8 @@ public class PaymentService {
                         PaymentDto paymentDto = new PaymentDto();
 
                         paymentDto.setId(payment.getId());
+                        paymentDto.setContactId(payment.getContactId());
+                        paymentDto.setPolicyId(payment.getPolicyId());
                         paymentDto.setReferenceNumber(payment.getReferenceNumber());
                         paymentDto.setPaymentMode(payment.getPaymentMode());
                         paymentDto.setAmount(payment.getAmount());
@@ -253,6 +259,8 @@ public class PaymentService {
                             PaymentDto paymentDto = new PaymentDto();
 
                             paymentDto.setId(payment.getId());
+                            paymentDto.setContactId(payment.getContactId());
+                            paymentDto.setPolicyId(payment.getPolicyId());
                             paymentDto.setReferenceNumber(payment.getReferenceNumber());
                             paymentDto.setPaymentMode(payment.getPaymentMode());
                             paymentDto.setAmount(payment.getAmount());

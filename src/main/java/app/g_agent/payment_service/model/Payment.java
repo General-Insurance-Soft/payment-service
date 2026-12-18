@@ -33,6 +33,9 @@ public class Payment {
     @Column(name = "contact_id", nullable = false)
     private Long contactId;
 
+    @Column(name = "policy_id")
+    private Long policyId;
+
     @Column(name = "reference_number", nullable = false, unique = true)
     private String referenceNumber;
 
@@ -151,4 +154,11 @@ public class Payment {
         this.contactId = contactId;
     }
 
+    public Long getPolicyId() {
+        return policyId;
+    }
+
+    public void setPolicyId(Long policyId) {
+        this.policyId = policyId;
+    }
 }

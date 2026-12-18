@@ -19,6 +19,10 @@ public class PaymentDto {
     @NotNull(message = "Contact id is mandatory")
     private Long contactId;
 
+    @JsonProperty("policy_id")
+    @NotNull(message = "Policy id is mandatory")
+    private Long policyId;
+
     @NotEmpty(message = "Reference number is mandatory")
     @NotNull(message = "Reference number is mandatory")
     @JsonProperty("reference_number")
@@ -74,6 +78,14 @@ public class PaymentDto {
 
     public void setContactId(Long contactId) {
         this.contactId = contactId;
+    }
+
+    public Long getPolicyId() {
+        return policyId;
+    }
+
+    public void setPolicyId(Long policyId) {
+        this.policyId = policyId;
     }
 
     public String getReferenceNumber() {
