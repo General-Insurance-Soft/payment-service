@@ -3,6 +3,7 @@ package app.g_agent.payment_service.controller;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDate;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,6 +43,25 @@ public class PaymentController {
             logger.error("Error getting payments ", ex);
             message.setMessage(ex.getMessage());
             return ResponseEntity.status(403).body(message);
+        }
+    }
+
+    @GetMapping("/dashboard-metrics")
+    public ResponseEntity<?> getDashboardMetrics(
+            HttpServletRequest request,
+            @RequestParam(required = false) LocalDate from,
+            @RequestParam(required = false) LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            Message message = new Message();
+            message.setMessage("The start date must not be after the end date");
+            return ResponseEntity.badRequest().body(message);
+        }
+        try {
+            return ResponseEntity.ok(paymentService.getDashboardMetrics(request, from, to));
+        } catch (Exception ex) {
+            Message message = new Message();
+            message.setMessage(ex.getMessage());
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(message);
         }
     }
 

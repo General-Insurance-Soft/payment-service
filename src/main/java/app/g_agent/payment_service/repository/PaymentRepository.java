@@ -1,5 +1,7 @@
 package app.g_agent.payment_service.repository;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,6 +18,28 @@ import app.g_agent.payment_service.model.Payment;
 @Repository
 public interface PaymentRepository extends JpaRepository<Payment, Long>, JpaSpecificationExecutor<Payment>{
     Optional<Payment> findByIdAndCompanyId(Long id, Long companyId);
+
+    @Query("SELECT SUM(p.amount) FROM Payment p WHERE p.companyId = :companyId "
+            + "AND p.paymentDate >= :from AND p.paymentDate <= :to")
+    BigDecimal sumAmountsByCompanyIdAndPaymentDateRange(
+            @Param("companyId") Long companyId,
+            @Param("from") LocalDate from,
+            @Param("to") LocalDate to);
+
+    @Query("SELECT SUM(p.amount) FROM Payment p WHERE p.companyId = :companyId "
+            + "AND p.paymentDate >= :from")
+    BigDecimal sumAmountsByCompanyIdAndPaymentDateAfter(
+            @Param("companyId") Long companyId,
+            @Param("from") LocalDate from);
+
+    @Query("SELECT SUM(p.amount) FROM Payment p WHERE p.companyId = :companyId "
+            + "AND p.paymentDate <= :to")
+    BigDecimal sumAmountsByCompanyIdAndPaymentDateBefore(
+            @Param("companyId") Long companyId,
+            @Param("to") LocalDate to);
+
+    @Query("SELECT SUM(p.amount) FROM Payment p WHERE p.companyId = :companyId")
+    BigDecimal sumAmountsByCompanyId(@Param("companyId") Long companyId);
 
     // Get all payments for a specific company with paging
     Page<Payment> findByCompanyId(Long companyId, Pageable pageable);

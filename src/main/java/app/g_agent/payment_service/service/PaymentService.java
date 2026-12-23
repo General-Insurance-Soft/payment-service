@@ -1,5 +1,7 @@
 package app.g_agent.payment_service.service;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -207,7 +209,23 @@ public class PaymentService {
         response.put("administrative_areas", contactsData.localityMapper);
 
         return response;
+    }
 
+    public Map<String, BigDecimal> getDashboardMetrics(HttpServletRequest request, LocalDate from, LocalDate to)
+            throws Exception {
+        Long orgId = Long.parseLong(jwtService.getTokenValue(
+                jwtService.getJWT(request), "organization-id").toString());
+        BigDecimal totalPaid;
+        if (from != null && to != null) {
+            totalPaid = paymentRepository.sumAmountsByCompanyIdAndPaymentDateRange(orgId, from, to);
+        } else if (from != null) {
+            totalPaid = paymentRepository.sumAmountsByCompanyIdAndPaymentDateAfter(orgId, from);
+        } else if (to != null) {
+            totalPaid = paymentRepository.sumAmountsByCompanyIdAndPaymentDateBefore(orgId, to);
+        } else {
+            totalPaid = paymentRepository.sumAmountsByCompanyId(orgId);
+        }
+        return Map.of("totalPaid", totalPaid == null ? BigDecimal.ZERO : totalPaid);
     }
 
     public List<PaymentDto> searchPayments(HttpServletRequest request,
